@@ -1,0 +1,10 @@
+{
+  "name": "sidequest-student-hustle-matcher",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check src/app.js && node --check src/matcher.js && node --check src/hustles.js",
+    "test": "node --test"
+  }
+}
