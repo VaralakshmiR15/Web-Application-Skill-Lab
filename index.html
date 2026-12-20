@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Find a realistic, low-cost side hustle that fits your student schedule and skills."
+    />
+    <title>SideQuest — Find a side hustle that fits</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17251f;
+        --muted: #65756d;
+        --green: #245c45;
+        --green-dark: #194733;
+        --mint: #e8f2eb;
+        --paper: #fbfaf6;
+        --line: #e4e8e1;
+        --orange: #e88852;
+        --white: #fff;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 22px 28px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        border-radius: 11px;
+        background: var(--green);
+        color: white;
+        font-size: 18px;
+      }
+
+      .top-note {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 30px 28px 64px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 0.66fr);
+        gap: 54px;
+        align-items: center;
+        padding: 36px 0 52px;
+      }
+
+      .eyebrow {
+        margin: 0 0 15px;
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 620px;
+        margin: 0;
+        font-size: clamp(42px, 6vw, 68px);
+        line-height: 1.04;
+        letter-spacing: -3.8px;
+      }
+
+      h1 span {
+        color: var(--green);
+      }
+
+      .hero-copy {
+        max-width: 490px;
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.65;
+      }
+
+      .hero-card {
+        position: relative;
+        overflow: hidden;
+        min-height: 265px;
+        padding: 27px;
+        border-radius: 22px;
+        background: #e8efe7;
+      }
+
+      .hero-card::after {
+        position: absolute;
+        right: -40px;
+        bottom: -96px;
+        width: 250px;
+        height: 250px;
+        border: 1px solid rgb(36 92 69 / 14%);
+        border-radius: 50%;
+        box-shadow: 0 0 0 24px rgb(36 92 69 / 5%), 0 0 0 50px rgb(36 92 69 / 4%);
+        content: "";
+      }
+
+      .hero-card-label {
+        margin: 0;
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .quote {
+        position: relative;
+        z-index: 1;
+        max-width: 300px;
+        margin: 19px 0 28px;
+        font-size: 25px;
+        font-weight: 750;
+        line-height: 1.25;
+        letter-spacing: -1px;
+      }
+
+      .tiny-stats {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        gap: 26px;
+      }
+
+      .tiny-stats strong {
+        display: block;
+        font-size: 20px;
+      }
+
+      .tiny-stats span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .matcher {
+        display: grid;
+        grid-template-columns: 350px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+
+      .form-panel,
+      .results-panel {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--white);
+      }
+
+      .form-panel {
+        padding: 25px;
+      }
+
+      .panel-heading {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.6px;
+      }
+
+      .panel-subtitle {
+        margin: 7px 0 24px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .field-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin: 0 0 11px;
+        font-size: 13px;
+        font-weight: 750;
+      }
+
+      .hours-value {
+        color: var(--green);
+        font-size: 15px;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--green);
+      }
+
+      .range-ends {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .skill-heading {
+        margin: 27px 0 12px;
+        font-size: 13px;
+        font-weight: 750;
+      }
+
+      .skill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .skill-option {
+        position: relative;
+      }
+
+      .skill-option input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+
+      .skill-option label {
+        display: inline-flex;
+        min-height: 35px;
+        align-items: center;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: #43534b;
+        cursor: pointer;
+        font-size: 12px;
+        transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+      }
+
+      .skill-option input:checked + label {
+        border-color: var(--green);
+        background: var(--mint);
+        color: var(--green-dark);
+        font-weight: 700;
+      }
+
+      .skill-option input:focus-visible + label {
+        outline: 3px solid #99c5a6;
+        outline-offset: 2px;
+      }
+
+      .match-button {
+        width: 100%;
+        min-height: 48px;
+        margin-top: 25px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--green);
+        color: var(--white);
+        cursor: pointer;
+        font-weight: 750;
+        transition: background 150ms ease, transform 150ms ease;
+      }
+
+      .match-button:hover {
+        transform: translateY(-1px);
+        background: var(--green-dark);
+      }
+
+      .match-button:focus-visible {
+        outline: 3px solid #99c5a6;
+        outline-offset: 3px;
+      }
+
+      .results-panel {
+        min-height: 400px;
+        padding: 25px;
+      }
+
+      .results-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 19px;
+      }
+
+      .result-count {
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: var(--mint);
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 750;
+        white-space: nowrap;
+      }
+
+      .results-intro {
+        margin: -9px 0 18px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .cards {
+        display: grid;
+        gap: 13px;
+      }
+
+      .hustle-card {
+        padding: 19px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+
+      .card-heading {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .card-heading h3 {
+        margin: 0;
+        font-size: 17px;
+        letter-spacing: -0.4px;
+      }
+
+      .match-score {
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .card-description {
+        margin: 9px 0 14px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 14px;
+      }
+
+      .meta-pill {
+        padding: 6px 9px;
+        border-radius: 6px;
+        background: #f3f5f1;
+        color: #4a5a51;
+        font-size: 11px;
+      }
+
+      .first-step {
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        color: #46564d;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .first-step strong {
+        color: var(--ink);
+      }
+
+      .empty-state {
+        display: grid;
+        min-height: 290px;
+        place-items: center;
+        padding: 24px;
+        text-align: center;
+      }
+
+      .empty-icon {
+        display: grid;
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 13px;
+        place-items: center;
+        border-radius: 15px;
+        background: var(--mint);
+        font-size: 23px;
+      }
+
+      .empty-state h3 {
+        margin: 0 0 7px;
+        font-size: 17px;
+      }
+
+      .empty-state p {
+        max-width: 300px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .fine-print {
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      @media (max-width: 800px) {
+        main {
+          padding-top: 10px;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          padding: 27px 0 35px;
+        }
+
+        .hero-card {
+          min-height: 225px;
+        }
+
+        .matcher {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .topbar {
+          padding: 17px 19px;
+        }
+
+        .top-note {
+          font-size: 11px;
+        }
+
+        main {
+          padding: 6px 19px 38px;
+        }
+
+        h1 {
+          letter-spacing: -2.6px;
+        }
+
+        .hero-copy {
+          font-size: 15px;
+        }
+
+        .form-panel,
+        .results-panel {
+          padding: 19px;
+        }
+
+        .results-top {
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">↗</span> sidequest</div>
+      <span class="top-note">Made for student schedules</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Your time. Your skills. Your next move.</p>
+          <h1 id="page-title">A side hustle that <span>fits your life.</span></h1>
+          <p class="hero-copy">
+            No get-rich-quick stuff. Find a practical way to earn with the skills you already have
+            and the hours you can actually spare.
+          </p>
+        </div>
+        <aside class="hero-card" aria-label="Our approach">
+          <p class="hero-card-label">The sidequest approach</p>
+          <p class="quote">Start small. Keep your studies first. Build from there.</p>
+          <div class="tiny-stats">
+            <div><strong>$0–50</strong><span>typical starter cost</span></div>
+            <div><strong>1–15 hrs</strong><span>weekly commitment</span></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="matcher" aria-label="Side hustle matcher">
+        <form class="form-panel" id="matcher-form">
+          <h2 class="panel-heading">Build your match</h2>
+          <p class="panel-subtitle">A couple of details help us keep suggestions realistic.</p>
+
+          <label class="field-label" for="hours">
+            <span>Free time each week</span>
+            <span class="hours-value"><span id="hours-output">5</span> hours</span>
+          </label>
+          <input id="hours" name="hours" type="range" min="1" max="25" value="5" />
+          <div class="range-ends" aria-hidden="true"><span>1 hour</span><span>25 hours</span></div>
+
+          <fieldset style="border: 0; margin: 0; padding: 0">
+            <legend class="skill-heading">What are you good at? <span>(pick any)</span></legend>
+            <div class="skill-list">
+              <span class="skill-option"><input id="writing" name="skills" type="checkbox" value="writing" /><label for="writing">Writing</label></span>
+              <span class="skill-option"><input id="teaching" name="skills" type="checkbox" value="teaching" /><label for="teaching">Teaching</label></span>
+              <span class="skill-option"><input id="design" name="skills" type="checkbox" value="design" /><label for="design">Design</label></span>
+              <span class="skill-option"><input id="tech" name="skills" type="checkbox" value="tech" /><label for="tech">Tech</label></span>
+              <span class="skill-option"><input id="social" name="skills" type="checkbox" value="social" /><label for="social">Social media</label></span>
+              <span class="skill-option"><input id="organizing" name="skills" type="checkbox" value="organizing" /><label for="organizing">Organizing</label></span>
+              <span class="skill-option"><input id="creative" name="skills" type="checkbox" value="creative" /><label for="creative">Crafts &amp; photo</label></span>
+              <span class="skill-option"><input id="languages" name="skills" type="checkbox" value="languages" /><label for="languages">Languages</label></span>
+            </div>
+          </fieldset>
+          <button class="match-button" type="submit">Find my matches <span aria-hidden="true">→</span></button>
+        </form>
+
+        <section class="results-panel" aria-labelledby="results-heading">
+          <div class="results-top">
+            <h2 class="panel-heading" id="results-heading">Your side hustle matches</h2>
+            <span class="result-count" id="result-count">Ready when you are</span>
+          </div>
+          <p class="results-intro" id="results-intro">Tell us a little about yourself to see where to start.</p>
+          <div class="cards" id="results" aria-live="polite">
+            <div class="empty-state">
+              <div>
+                <div class="empty-icon" aria-hidden="true">✦</div>
+                <h3>Your next idea is closer than you think</h3>
+                <p>Choose your weekly hours and a few skills. We’ll find ideas that suit your schedule.</p>
+              </div>
+            </div>
+          </div>
+          <p class="fine-print" id="fine-print">
+            Earnings vary by location, experience, and demand. These are starting points, not income guarantees.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const hustles = [
+        {
+          title: "Peer tutoring",
+          skills: ["teaching", "languages"],
+          minHours: 2,
+          maxHours: 25,
+          cost: "$0–10 to start",
+          time: "2–6 hrs / week",
+          description: "Help a student with a subject you know well, one session at a time.",
+          firstStep: "Pick one subject and offer a short trial session to classmates or a campus study group.",
+        },
+        {
+          title: "Proofreading & editing",
+          skills: ["writing", "languages"],
+          minHours: 2,
+          maxHours: 25,
+          cost: "$0 to start",
+          time: "2–8 hrs / week",
+          description: "Polish resumes, club newsletters, or business copy for clarity and typos.",
+          firstStep: "Create a before-and-after sample using your own writing, then share it with student clubs.",
+        },
+        {
+          title: "Simple design gigs",
+          skills: ["design", "creative"],
+          minHours: 3,
+          maxHours: 25,
+          cost: "$0–15 to start",
+          time: "3–8 hrs / week",
+          description: "Make event flyers, presentation templates, or social graphics with free design tools.",
+          firstStep: "Make three sample graphics for a fictional campus event and show them to a club organizer.",
+        },
+        {
+          title: "Social media helper",
+          skills: ["social", "design", "writing"],
+          minHours: 4,
+          maxHours: 25,
+          cost: "$0 to start",
+          time: "3–7 hrs / week",
+          description: "Plan posts and create basic content for a local shop, campus club, or student group.",
+          firstStep: "Offer a one-week content plan to a club or small business whose posts could use a refresh.",
+        },
+        {
+          title: "Tech setup & troubleshooting",
+          skills: ["tech"],
+          minHours: 2,
+          maxHours: 25,
+          cost: "$0–20 to start",
+          time: "2–6 hrs / week",
+          description: "Help people with everyday tasks like device setup, basic website updates, or spreadsheet fixes.",
+          firstStep: "List three tasks you can confidently do and offer a fixed-scope service to people you know.",
+        },
+        {
+          title: "Campus photo sessions",
+          skills: ["creative", "social"],
+          minHours: 3,
+          maxHours: 25,
+          cost: "$0–30 to start",
+          time: "3–8 hrs / week",
+          description: "Take casual portraits or event photos using a phone or camera you already own.",
+          firstStep: "Build a small sample gallery with friends and ask a campus group if they need event photos.",
+        },
+        {
+          title: "Organizing & errand help",
+          skills: ["organizing"],
+          minHours: 2,
+          maxHours: 25,
+          cost: "$0–10 to start",
+          time: "2–6 hrs / week",
+          description: "Help with move-in packing, decluttering, errands, or practical task lists nearby.",
+          firstStep: "Choose one specific service and share it in a trusted campus or neighborhood group.",
+        },
+        {
+          title: "Handmade small goods",
+          skills: ["creative"],
+          minHours: 3,
+          maxHours: 25,
+          cost: "$10–50 to start",
+          time: "3–8 hrs / week",
+          description: "Make a small batch of handmade items and test interest before buying more supplies.",
+          firstStep: "Create a few samples from materials you already have and take pre-orders before scaling up.",
+        },
+        {
+          title: "Study notes & templates",
+          skills: ["writing", "design", "organizing"],
+          minHours: 2,
+          maxHours: 25,
+          cost: "$0 to start",
+          time: "2–5 hrs / week",
+          description: "Turn your own original study systems into clean planners or revision templates.",
+          firstStep: "Build one useful template from scratch and share it with classmates for feedback.",
+        },
+      ];
+
+      const form = document.querySelector("#matcher-form");
+      const hoursInput = document.querySelector("#hours");
+      const hoursOutput = document.querySelector("#hours-output");
+      const results = document.querySelector("#results");
+      const resultCount = document.querySelector("#result-count");
+      const resultsIntro = document.querySelector("#results-intro");
+
+      hoursInput.addEventListener("input", () => {
+        hoursOutput.textContent = hoursInput.value;
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const selectedSkills = new Set(
+          [...form.querySelectorAll('input[name="skills"]:checked')].map((input) => input.value),
+        );
+        const weeklyHours = Number(hoursInput.value);
+
+        if (selectedSkills.size === 0) {
+          resultCount.textContent = "Choose a skill";
+          resultsIntro.textContent = "Select at least one skill and we’ll find ideas that fit.";
+          results.innerHTML = `
+            <div class="empty-state">
+              <div>
+                <div class="empty-icon" aria-hidden="true">☝</div>
+                <h3>Start with what you know</h3>
+                <p>Pick at least one skill above. Everyday strengths count too.</p>
+              </div>
+            </div>`;
+          return;
+        }
+
+        const matches = hustles
+          .map((hustle) => {
+            const overlap = hustle.skills.filter((skill) => selectedSkills.has(skill)).length;
+            const score = Math.round((overlap / hustle.skills.length) * 70 + 30);
+            return { ...hustle, score, overlap };
+          })
+          .filter((hustle) => hustle.overlap > 0 && weeklyHours >= hustle.minHours && weeklyHours <= hustle.maxHours)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 4);
+
+        resultCount.textContent = `${matches.length} ${matches.length === 1 ? "idea" : "ideas"} found`;
+        resultsIntro.textContent = `Picked for ${weeklyHours} ${weeklyHours === 1 ? "hour" : "hours"} a week and your selected skills.`;
+
+        if (matches.length === 0) {
+          results.innerHTML = `
+            <div class="empty-state">
+              <div>
+                <div class="empty-icon" aria-hidden="true">◷</div>
+                <h3>No close matches yet</h3>
+                <p>Try adding another skill, or adjust your weekly hours to see more options.</p>
+              </div>
+            </div>`;
+          return;
+        }
+
+        results.innerHTML = matches.map((hustle) => `
+          <article class="hustle-card">
+            <div class="card-heading">
+              <h3>${hustle.title}</h3>
+              <span class="match-score">${hustle.score}% skill match</span>
+            </div>
+            <p class="card-description">${hustle.description}</p>
+            <div class="card-meta">
+              <span class="meta-pill">${hustle.cost}</span>
+              <span class="meta-pill">${hustle.time}</span>
+            </div>
+            <div class="first-step"><strong>Try this first:</strong> ${hustle.firstStep}</div>
+          </article>
+        `).join("");
+      });
+    </script>
+  </body>
+</html>
